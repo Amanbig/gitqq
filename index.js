@@ -16,6 +16,7 @@ class ConfigManager {
     this.config = this.loadConfig();
   }
 
+  // This loads the configuration of the GitQQ tool
   loadConfig() {
     try {
       if (fs.existsSync(this.configFile)) {
@@ -28,6 +29,7 @@ class ConfigManager {
     return { accounts: {}, currentAccount: null };
   }
 
+  // This saves the configuration of the GitQQ tool
   saveConfig() {
     try {
       fs.writeFileSync(this.configFile, JSON.stringify(this.config, null, 2));
@@ -36,11 +38,13 @@ class ConfigManager {
     }
   }
 
+  // This adds an account to the configuration of the GitQQ tool
   addAccount(username, data) {
     this.config.accounts[username] = data;
     this.saveConfig();
   }
 
+  // This removes an account from the configuration of the GitQQ tool
   removeAccount(username) {
     delete this.config.accounts[username];
     if (this.config.currentAccount === username) {
@@ -49,11 +53,13 @@ class ConfigManager {
     this.saveConfig();
   }
 
+  // This sets the current account for the GitQQ tool
   setCurrentAccount(username) {
     this.config.currentAccount = username;
     this.saveConfig();
   }
 
+  // This gets the current account for the GitQQ tool
   getCurrentAccount() {
     if (!this.config.currentAccount) return null;
 
@@ -67,6 +73,7 @@ class ConfigManager {
     return null;
   }
 
+  // This gets all accounts from the configuration of the GitQQ tool
   getAccounts() {
     return this.config.accounts || {};
   }
