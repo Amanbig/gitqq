@@ -1,6 +1,6 @@
 # GitQQ
 
-A powerful CLI tool to manage multiple GitHub accounts.
+A powerful CLI tool to manage multiple GitHub accounts with SSH keys and intelligent branch management.
 
 ## 🚀 Features
 
